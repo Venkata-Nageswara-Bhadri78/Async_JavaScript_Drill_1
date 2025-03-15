@@ -1,6 +1,27 @@
 const { creatingDirectory, createJSONFiles, deleteJSONFiles, deleteDirectory } = require("../problem1.js");
 const filePath = "./JSONData";
 
+console.log("Creating Directory ...");
+creatingDirectory(filePath).then((res) => {
+    console.log("Sucessfully Created Directory");
+    console.log();
+    console.log("Creating JSON Files...");
+    createJSONFiles(filePath, 5).then((res) => {
+        console.log("Created JSON Files Sucessfully");
+        console.log();
+        console.log("Deleting JSON Files ...");
+        deleteJSONFiles(filePath).then((res) => {
+            console.log("JSON Files Deleted Sucessfully");
+            console.log();
+            console.log("Deleting the Directory...")
+            deleteDirectory(filePath).then((res) => {
+                console.log("Deleted Directory Sucessfully");
+            });
+        });
+    });
+});
+
+/*
 creatingDirectory(filePath, (err) => {
     if (err) {
         return console.log(`Error in creating directory: ${err}`);
@@ -28,3 +49,4 @@ creatingDirectory(filePath, (err) => {
         });
     });
 });
+*/
