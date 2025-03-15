@@ -11,40 +11,50 @@
 const fs = require("fs");
 const path = require("path");
 
-const filePath = "./Async_JS_Drill1/lipsum_1.txt";
-const filenamesPath = "./Async_JS_Drill1/filenames.txt";
+const filePath = "./lipsum_1.txt";
+const filenamesPath = "./filenames.txt";
 
 // Function to read a file
-function readFileData(filePath, callback) {
-    fs.readFile(filePath, "utf8", (err, data) => {
-        if (err) {
-            return callback(err); // Pass the error to the callback instead of logging it
-        }
-        console.log("Reading Data Success");
-        callback(null, data);
+function readFileData(filePath) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            fs.readFile(filePath, "utf8", (err, data) => {
+                if (err) {
+                    return console.log("Error in Reading the Data : "+err.message);
+                }
+                console.log("Reading Data Success");
+                resolve(data);
+            });
+        }, 2000);
     });
 }
 
 // Function to write data into a file
-function writeDataIntoFile(destination, updatedData, callback) {
-    fs.writeFile(destination, updatedData, (err) => {
-        if (err) {
-            return callback(err);
-        }
-        console.log(`Successfully Written to ${destination}`);
-        callback(null);
+function writeDataIntoFile(destination, updatedData) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            fs.writeFile(destination, updatedData, (err) => {
+                if (err) {
+                    return console.log("Error in reading the Data : "+err.message);
+                }
+                resolve(`Successfully Written to ${destination}`);
+            });
+        }, 2000);
     });
 }
 
 // Function to append filenames to filenames.txt
-function appendToFilenames(fileName, callback) {
-    fs.appendFile(filenamesPath, fileName + "\n", (err) => {
-        if (err) {
-            return callback(err);
-        }
-        console.log(`Successfully added ${fileName} to filenames.txt`);
-        callback(null);
-    });
+function appendToFilenames(fileName) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            fs.appendFile(filenamesPath, fileName + "\n", (err) => {
+                if (err) {
+                    return console.log("Error in Reading the Information :"+err.message);
+                }
+                resolve(`Successfully added ${fileName} to filenames.txt`);
+            });
+        }, 2000);
+    }, 2000);
 }
 
 module.exports = {
